@@ -1,0 +1,30 @@
+Pre-launch plan (local mirror + reverse proxy)
+==============================================
+
+Already done in this project
+------------------------------
+- Caddy: HTTPS for localhost + api.localhost, proxy API through local sim-proxy.
+- sim-proxy.mjs + sim-funds-config.json: optional demo balances (see SIM-FUNDS.txt).
+- mkcert: TLS for local hostnames.
+- Lazy JS chunks: download-spa-assets.ps1 (Vite split files).
+- Theme images /icons: download-assets-deep.ps1 (PNG/JPG refs inside JS).
+
+Before you rely on this for demos or testing
+--------------------------------------------
+1) Trust HTTPS: run `mkcert -install` as Administrator once (removes "Not Secure").
+2) Re-pull assets after any site update: run both download scripts again from `proxy\`.
+3) Optional hosts file: add gosunblockchain.com -> 127.0.0.1 if you want that URL instead of localhost.
+
+What you cannot fix only in this folder
+---------------------------------------
+- Notice/marquee text ("ew" vs "new", truncation): comes from the live API/CMS, not from static files.
+- Some labels and icons per theme: driven by API (skin, menus). Duplicate icons (e.g. same glyph for two actions) are often intentional in the bundled UI.
+- Production launch (real domain, SSL, WAF, rate limits, compliance): separate from this local setup.
+
+Suggested order for a real launch (operator checklist)
+--------------------------------------------------------
+- Staging URL with real HTTPS certificate.
+- API CORS and cookie settings for your final web origin(s).
+- App store / PWA assets if you ship mobile wrappers.
+- Monitoring, backups, and incident contacts.
+- Legal/terms and regional rules for financial or investment UI.

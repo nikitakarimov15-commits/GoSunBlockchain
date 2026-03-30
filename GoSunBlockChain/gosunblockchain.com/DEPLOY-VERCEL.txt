@@ -1,0 +1,20 @@
+Vercel deploy (gosun.company)
+=============================
+
+1. Push repo to GitHub/GitLab.
+
+2. Vercel → New Project → Import repo.
+   Root Directory: GoSunBlockChain/gosunblockchain.com
+   (If your repo root IS gosunblockchain.com, use "." as root.)
+
+3. Environment variables (Project → Settings → Environment Variables):
+   SUPABASE_URL, SUPABASE_ANON_KEY, optional DEMO_BALANCE, PROXY_UPSTREAM=false
+
+4. Domains: add gosun.company, www.gosun.company, api.gosun.company
+   Apply DNS records Vercel shows (CNAME/A).
+
+5. Supabase → Auth → URL: Site URL https://gosun.company, redirect URLs for gosun + www.
+
+6. Deploy.
+
+API is served by api/index.mjs (Express). Ledger on Vercel uses /tmp (see server/lib/ledger.mjs).

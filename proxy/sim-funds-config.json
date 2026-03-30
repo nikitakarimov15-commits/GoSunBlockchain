@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "simulate_balance": "50000.00",
+  "comment": "Display-only: UI shows this balance. Real recharge/withdraw/tasks still hit the live API and server rules.",
+  "patch_paths": [
+    "/api/user/user_info",
+    "/api/public/index_info"
+  ],
+  "money_fields": [
+    "total_money",
+    "available_money",
+    "base_money",
+    "brokerage_money",
+    "financial_money",
+    "recharge_money",
+    "withdrawal_money",
+    "experience_money",
+    "mining",
+    "income",
+    "invite_do_task_money"
+  ]
+}

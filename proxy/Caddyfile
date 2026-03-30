@@ -1,0 +1,30 @@
+# Local reverse proxy: static mirror + forward API to production.
+# Run: caddy run
+#
+# Open WITHOUT editing hosts:  https://localhost:8443/
+# (API is https://api.localhost:8443 — matches the SPA when host is localhost:8443)
+#
+# With hosts pointing gosunblockchain.com -> 127.0.0.1:  https://gosunblockchain.com:8443/
+
+{
+	servers {
+		protocols h1 h2 h3
+	}
+}
+
+# Frontend — works on localhost OR real hostname (if hosts file set)
+https://gosunblockchain.com:8443, https://localhost:8443 {
+	tls ./certs/cert.pem ./certs/key.pem
+	root * ../GoSunBlockChain/gosunblockchain.com
+	encode gzip zstd
+	file_server
+}
+
+# API — pick ONE:
+# - sim-proxy (8790): forwards to production + sim-funds / deposit-override patches
+# - api-server (8788): own API + Supabase (see ../api-server/README.txt)
+https://api.gosunblockchain.com:8443, https://api.localhost:8443 {
+	tls ./certs/cert.pem ./certs/key.pem
+	reverse_proxy http://127.0.0.1:8790
+	# reverse_proxy http://127.0.0.1:8788
+}

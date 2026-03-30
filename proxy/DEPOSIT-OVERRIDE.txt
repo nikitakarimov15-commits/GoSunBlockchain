@@ -1,0 +1,5 @@
+sim-proxy reads deposit-override.json next to sim-proxy.mjs.
+
+- by_label keys match each Recharge row (API show_name).
+- Leave enabled false until addresses are filled; then set enabled true and restart sim-proxy.
+- QR and copy field follow recharge_address from the patched API response.

@@ -1,0 +1,96 @@
+Option 1: Local frontend + real API (reverse proxy)
+===================================================
+
+Why port 8443
+-------------
+The app sets API base to https://api.<same-host-as-page-with-port>. Using the same
+non-default port for both the site and api avoids the "localhost" API URL bug and
+does not require binding to port 443 (which needs Administrator on Windows).
+
+
+1) Install tools
+----------------
+- Caddy: https://caddyserver.com/docs/install#windows
+  (e.g. `winget install CaddyServer.Caddy` or download and add to PATH)
+- mkcert: https://github.com/FiloSottile/mkcert
+  (e.g. `choco install mkcert` or `winget install FiloSottile.mkcert`)
+
+
+2) Trust mkcert on your PC (once)
+---------------------------------
+In an elevated PowerShell:
+  mkcert -install
+
+
+3) Create TLS certificates (in this folder)
+-------------------------------------------
+Option A — one script (from the `proxy` directory):
+
+  .\mkcert-certs.ps1
+
+Option B — manual (TWO separate lines; do not paste `cd` on the same line as mkcert):
+
+  cd %USERPROFILE%\Desktop\GoSunBlockchain\proxy\certs
+  mkcert -cert-file cert.pem -key-file key.pem gosunblockchain.com api.gosunblockchain.com
+
+If you paste `...com` and `cd` together you get `...comcd` and mkcert errors.
+
+You should have: proxy/certs/cert.pem and proxy/certs/key.pem
+
+
+4) Edit hosts file (once)
+-------------------------
+PowerShell AS ADMINISTRATOR (full path works from any folder):
+
+  powershell -ExecutionPolicy Bypass -File "%USERPROFILE%\Desktop\GoSunBlockchain\proxy\add-hosts.ps1"
+
+Or Notepad as Administrator -> open:
+  C:\Windows\System32\drivers\etc\hosts
+Add:
+
+  127.0.0.1 gosunblockchain.com
+  127.0.0.1 api.gosunblockchain.com
+
+
+5) Start Caddy
+--------------
+From the `proxy` directory:
+
+  caddy run
+
+Or double-click / run:  start-proxy.ps1
+
+
+If the page is blank (only grey / chat widget): HTTrack often misses Vite lazy chunks.
+From the proxy folder run:
+
+  .\download-spa-assets.ps1
+  .\download-assets-deep.ps1
+
+The second script pulls PNG/JPG/WebP referenced inside those JS files (theme icons like Recharge).
+
+Then hard-refresh the browser (Ctrl+F5).
+
+
+6) Open the app
+----------------
+Easiest (no hosts file):
+
+  https://localhost:8443/
+
+If you added hosts for gosunblockchain.com:
+
+  https://gosunblockchain.com:8443/
+
+Accept the mkcert warning only if you skipped `mkcert -install`; with -install,
+Chrome/Edge should trust the cert.
+
+API calls go to https://api.gosunblockchain.com:8443/ which Caddy forwards to the
+real https://api.gosunblockchain.com (Cloudflare).
+
+
+Optional: use port 443 instead of 8443
+--------------------------------------
+If you change both `:8443` site blocks in Caddyfile to `:443`, you must run Caddy
+as Administrator. Then browse https://gosunblockchain.com/ (no port). Update the
+Caddyfile listen directives accordingly.

@@ -1,0 +1,34 @@
+Simulated funds (local demo only)
+==================================
+
+What it does
+------------
+sim-proxy.mjs listens on 127.0.0.1:8790 and forwards every API request to the real
+https://api.gosunblockchain.com . For JSON responses from selected paths, it replaces
+money-related fields with the value in sim-funds-config.json so the UI shows a demo
+balance.
+
+What stays 100% real
+--------------------
+- Login, registration, KYC, tasks, recharge, withdraw, orders: still validated by the
+  live server. You cannot withdraw "simulated" money unless the server allows it.
+- Turning off simulation: set "enabled": false in sim-funds-config.json and restart
+  sim-proxy + Caddy (or restart start-proxy.ps1). Traffic is then a plain pass-through.
+
+Config
+------
+File: sim-funds-config.json
+
+- enabled: true|false
+- simulate_balance: string like "50000.00" (shown in UI for patched fields)
+- patch_paths: which API paths get balance overlay (default: user_info + index_info)
+- money_fields: field names replaced recursively inside JSON
+
+How to run
+----------
+From the proxy folder:
+
+  .\start-proxy.ps1
+
+This starts sim-proxy first, then Caddy. Do not run Caddy alone unless you change
+Caddyfile back to reverse_proxy https://api.gosunblockchain.com (without sim layer).

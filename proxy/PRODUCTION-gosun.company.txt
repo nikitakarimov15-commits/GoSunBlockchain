@@ -1,0 +1,51 @@
+Production checklist for gosun.company
+========================================
+
+1) DNS (at your registrar / DNS host)
+   Point these to your server’s public IPv4 (same IP for all):
+
+   - gosun.company          A    <SERVER_IP>
+   - www.gosun.company      A    <SERVER_IP>
+   - api.gosun.company      A    <SERVER_IP>
+
+   (CNAME from www → gosun.company is OK instead of A on www, if you prefer.)
+
+2) Server
+   - Open inbound TCP 80 and 443 (HTTP-01 for TLS, HTTPS).
+   - Install Caddy (or nginx) on that machine.
+   - Copy this repo (or deploy the built static site + api-server).
+
+3) TLS
+   - On the public internet, use automatic HTTPS (Caddy gets Let’s Encrypt certs).
+   - Do NOT use the local mkcert certs from ./certs for public users.
+
+4) Processes to run (example)
+   - api-server:  node api-server/server.mjs  (port 8788), with .env (Supabase, etc.)
+   - Optional:    sim-proxy on 8790 only if you still proxy-patch upstream
+
+5) Caddy (example — replace paths with your deploy paths)
+
+   https://gosun.company, https://www.gosun.company {
+     root * /path/to/GoSunBlockChain/gosunblockchain.com
+     encode gzip zstd
+     file_server
+   }
+
+   https://api.gosun.company {
+     reverse_proxy 127.0.0.1:8788
+   }
+
+   Caddy will obtain certificates for gosun.company, www, and api when DNS
+   already points to this server and ports 80/443 are reachable.
+
+6) Supabase (if you use api-server auth)
+   In Supabase Dashboard → Authentication → URL configuration, add:
+   - Site URL: https://gosun.company
+   - Redirect URLs: https://gosun.company/*  and https://www.gosun.company/*
+
+7) Verify
+   - https://gosun.company loads the SPA
+   - https://api.gosun.company/health returns JSON from api-server
+
+The bundled app builds API base as https://api.<site-domain>/api — with host
+gosun.company that is https://api.gosun.company/api (api subdomain required).

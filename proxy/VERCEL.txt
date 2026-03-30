@@ -1,0 +1,37 @@
+Vercel + gosun.company
+=======================
+
+Frontend (this repo)
+--------------------
+1. In Vercel: New Project → import this repo.
+2. Set Root Directory to:  GoSunBlockChain/gosunblockchain.com
+   (vercel.json there rewrites routes to index.html for the Vue SPA.)
+3. Add domains: gosun.company and www.gosun.company (DNS: CNAME to cname.vercel-dns.com as Vercel shows).
+
+API (api.gosun.company) — important
+-------------------------------------
+Vercel is for static + serverless. The Express api-server in /api-server is a
+long-running Node app — it does NOT run as-is on a normal Vercel static deploy.
+
+Pick ONE:
+
+A) Host api-server elsewhere (simplest)
+   - Railway, Render, Fly.io, or any VPS: run `npm start` in api-server with .env
+   - Point DNS: api.gosun.company → that service (CNAME or A as they instruct)
+   - The SPA already calls https://api.gosun.company — no change if DNS matches
+
+B) Vercel Serverless (heavy)
+   - Re-implement routes as /api/*.ts serverless handlers — not the same as dropping in server.mjs
+
+C) Only upstream API
+   - Point api subdomain to a reverse proxy or keep using original API host — then your Supabase api-server is unused unless you proxy
+
+Supabase
+--------
+In Supabase Auth URL settings, add:
+https://gosun.company and https://www.gosun.company
+
+Summary
+-------
+- gosun.company  → Vercel (static SPA)
+- api.gosun.company → Node host running api-server (recommended), not the same Vercel static project unless you rebuild the API as serverless

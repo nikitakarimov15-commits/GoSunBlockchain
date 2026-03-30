@@ -1,0 +1,39 @@
+User-facing areas (from bundled routes / API usage)
+===================================================
+
+This is a catalog of what the app exposes to users (not an admin manual). The live
+operator controls products, rates, and permissions via their backend.
+
+Public / home
+-------------
+- Home dashboard, announcements (marquee), slides, optional video
+- App download / PWA hints, language selection
+- Balance and income summaries (when logged in)
+- Quick links: recharge, withdraw, company/help, agency cooperation, team, tasks
+- Project hall / business hall (investment or task products depending on system_play_type)
+- Lottery, sign-in, coupons (if enabled by API)
+
+Account & money
+---------------
+- Login / register (email, phone, Telegram, captcha per site settings)
+- Balance, recharge, withdraw, transfer, internal messages
+- VIP / level upgrade, task products, finance products
+- KYC, Google auth, password change
+
+Team & rewards
+--------------
+- Invite code, team tree, commissions, invite rewards
+- Share tasks, task center
+
+Content
+-------
+- News, help center, articles, notices, activities, whitepapers, company page
+
+Other
+-----
+- Friends circle, guides, invest zone, coupons, mission/booking (theme-dependent)
+
+Admin / "add funds to users"
+----------------------------
+Not in this repository. Funding users is done on the operator's back-office / banking
+integration on their servers. This mirror cannot grant real money or bypass their API.
